@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { AnimatedEllipsis } from "@/components/AnimatedEllipsis";
 import { CopyEmail, ThemeToggle } from "@/components/portfolio-controls";
+import { PortfolioEntrance, SpotlightCard } from "@/components/portfolio-motion";
+import { TraceReplayPreview } from "@/components/TraceReplayPreview";
 import { portfolioData as data, type LedgerEntry, type Project } from "@/data/portfolio";
 
 const navigation = [
@@ -38,13 +40,14 @@ function SectionHeading({ id, number, children }: { id: string; number: string; 
 
 function ProjectRow({ project }: { project: Project }) {
   return (
-    <li id={project.id}>
-      <article className="project-row flex h-full flex-col rounded-md border border-line bg-surface/35 p-4 sm:p-5">
+    <li id={project.id} data-project-reveal>
+      <SpotlightCard>
         <header className="flex items-baseline justify-between gap-4">
           <h3 className="text-lg leading-tight font-semibold tracking-tight sm:text-xl">{project.title}</h3>
           <time dateTime={String(project.year)} className="shrink-0 font-mono text-xs tabular-nums text-metadata">{project.year}</time>
         </header>
         <p className="mt-2 grow text-base leading-relaxed text-secondary">{project.summary}</p>
+        {project.id === "tracefork" && <TraceReplayPreview />}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <ul className="flex flex-wrap gap-1.5" aria-label={`${project.title} technology stack`}>
             {project.stack.map((item) => (
@@ -61,7 +64,7 @@ function ProjectRow({ project }: { project: Project }) {
             </div>
           )}
         </div>
-      </article>
+      </SpotlightCard>
     </li>
   );
 }
@@ -86,7 +89,7 @@ export default function PortfolioPage() {
   return (
     <>
       <AmbientBackground />
-      <div id="top" className="relative z-10">
+      <PortfolioEntrance>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:z-10 focus:bg-canvas focus:p-2">Skip to content</a>
         <header className="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur-md">
           <div className="mx-auto grid max-w-[1008px] grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 px-6 py-3 sm:grid-cols-[1fr_auto_auto]">
@@ -102,14 +105,14 @@ export default function PortfolioPage() {
 
         <main id="main" className="mx-auto max-w-[1008px] space-y-16 px-6 py-16 sm:py-20">
           <section className="mx-auto max-w-[632px]" aria-labelledby="name">
-            <h1 id="name" className="text-4xl leading-tight font-semibold tracking-tight sm:text-[42px]">{data.name}</h1>
-            <p className="mt-2 font-mono text-sm leading-relaxed text-secondary">{data.role}</p>
-            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-foreground">{data.bio}</p>
-            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-tag-line bg-surface px-2.5 py-1 font-mono text-xs text-secondary">
+            <h1 data-hero-reveal id="name" className="text-4xl leading-tight font-semibold tracking-tight sm:text-[42px]">{data.name}</h1>
+            <p data-hero-reveal className="mt-2 font-mono text-sm leading-relaxed text-secondary">{data.role}</p>
+            <p data-hero-reveal className="mt-5 max-w-[58ch] text-base leading-relaxed text-foreground">{data.bio}</p>
+            <p data-hero-reveal className="mt-5 inline-flex items-center gap-2 rounded-full border border-tag-line bg-surface px-2.5 py-1 font-mono text-xs text-secondary">
               <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-secondary" />
               {data.availability}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
+            <div data-hero-reveal className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
               <TextLink href={contact.github}>GitHub</TextLink>
               {contact.linkedin && <TextLink href={contact.linkedin}>LinkedIn</TextLink>}
               <TextLink href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${contact.resume}`}>Resume (PDF)</TextLink>
@@ -163,7 +166,7 @@ export default function PortfolioPage() {
             </a>
           </div>
         </footer>
-      </div>
+      </PortfolioEntrance>
     </>
   );
 }
