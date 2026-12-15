@@ -195,6 +195,43 @@ body {
   }
 }
 
+/* Each glyph sits behind the button icon until the animation begins. */
+.hero-signature {
+  position: relative;
+}
+
+.hero-signature-glyphs {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-signature-glyph {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--tag-line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--foreground);
+  opacity: 0;
+}
+
+.hero-signature-glyph:nth-child(2) {
+  color: var(--status);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-signature[data-static-preview] .hero-signature-glyph {
+    opacity: 1;
+    transform: translate(var(--glyph-x), var(--glyph-y));
+  }
+}
+
 .skill-block {
   background: var(--skill-fill);
 }

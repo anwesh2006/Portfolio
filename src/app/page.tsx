@@ -1,6 +1,7 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { AmbientBackground } from "@/components/AmbientBackground";
+import { HeroSignature } from "@/components/HeroSignature";
 import { AnimatedEllipsis } from "@/components/AnimatedEllipsis";
 import { CopyEmail, ThemeToggle } from "@/components/portfolio-controls";
 import { PortfolioEntrance, SpotlightCard } from "@/components/portfolio-motion";
@@ -105,7 +106,10 @@ export default function PortfolioPage() {
 
         <main id="main" className="mx-auto max-w-[1008px] space-y-16 px-6 py-16 sm:py-20">
           <section className="mx-auto max-w-[632px]" aria-labelledby="name">
-            <h1 data-hero-reveal id="name" className="text-4xl leading-tight font-semibold tracking-tight sm:text-[42px]">{data.name}</h1>
+            <div data-hero-reveal className="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <h1 id="name" className="text-[clamp(1.7rem,8.5vw,2.25rem)] leading-tight font-semibold tracking-tight sm:text-[42px]">{data.name}</h1>
+              <HeroSignature />
+            </div>
             <p data-hero-reveal className="mt-2 font-mono text-sm leading-relaxed text-secondary">{data.role}</p>
             <p data-hero-reveal className="mt-5 max-w-[58ch] text-base leading-relaxed text-foreground">{data.bio}</p>
             <p data-hero-reveal className="mt-5 inline-flex items-center gap-2 rounded-full border border-tag-line bg-surface px-2.5 py-1 font-mono text-xs text-secondary">
@@ -118,6 +122,10 @@ export default function PortfolioPage() {
               <TextLink href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${contact.resume}`}>Resume (PDF)</TextLink>
               <CopyEmail email={contact.email} />
             </div>
+            <a data-hero-reveal href="#projects" className="group mt-5 inline-flex min-h-9 items-center gap-2 font-mono text-xs text-secondary underline-offset-4 hover:text-foreground hover:underline">
+              <ArrowDown size={14} aria-hidden="true" className="text-status transition-transform duration-150 group-hover:translate-y-0.5 motion-reduce:transform-none" />
+              View projects
+            </a>
           </section>
 
           <section id="projects" aria-labelledby="projects-title">
